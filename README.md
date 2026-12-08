@@ -2,6 +2,8 @@
 
 # Customer Retention Intelligence
 
+**[Open the live Forma dashboard](https://forma-retention-intelligence.streamlit.app/)**
+
 Customer Retention Intelligence is a publicly accessible data science portfolio project.
 Forma is a fictional B2B collaboration SaaS company. Customer Retention Intelligence
 gives its leadership and customer success teams one place to track recurring
