@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+  <title id="title">Forma — Customer Retention Intelligence</title>
+  <rect width="1200" height="300" rx="16" fill="#183335"/>
+  <path d="M880 0H1184Q1200 0 1200 16V284Q1200 300 1184 300H780Z" fill="#0B7169"/>
+  <path d="M850 204H1110M866 99V220" fill="none" stroke="#A5D2CA" stroke-width="2" opacity=".55"/>
+  <path d="M866 182L930 157 979 172 1038 121 1090 108" fill="none" stroke="#F0F5F4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1090" cy="108" r="7" fill="#F0F5F4"/>
+  <g font-family="Arial, sans-serif">
+    <text x="62" y="78" fill="#ACD7D0" font-size="25" font-weight="700" letter-spacing="4">FORMA</text>
+    <text x="60" y="148" fill="#FFFFFF" font-size="49" font-weight="700">Customer Retention</text>
+    <text x="60" y="205" fill="#FFFFFF" font-size="49" font-weight="700">Intelligence</text>
+    <text x="62" y="253" fill="#CBDDD9" font-size="19">Synthetic B2B SaaS · Jack Ormston</text>
+  </g>
+</svg>

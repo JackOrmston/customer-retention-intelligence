@@ -1,0 +1,142 @@
+{
+  "mode": "foundation",
+  "development_seed": 73,
+  "final_seeds": [
+    404,
+    505,
+    606,
+    707,
+    808
+  ],
+  "development_rows": {
+    "train": 768,
+    "validation": 512,
+    "calibration": 512
+  },
+  "selection": "logistic",
+  "candidates": {
+    "logistic": {
+      "fit_seconds": 0.004695875104516745,
+      "parameters": {
+        "C": 0.00033615658217943465,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 1000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": null,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation_ap": 0.14385436499411924,
+      "selection_ap": 0.20581193110295584,
+      "calibration_seconds": 0.0011651250533759594,
+      "sigmoid_slope": 14.308277811308828,
+      "sigmoid_intercept": 30.114236216064214
+    },
+    "tabicl_v2": {
+      "fit_seconds": 1.3548701251856983,
+      "parameters": {
+        "allow_auto_download": false,
+        "average_logits": true,
+        "batch_size": 1,
+        "checkpoint_version": "tabicl-classifier-v2-20260212.ckpt",
+        "class_shuffle_method": "shift",
+        "device": "cpu",
+        "disk_offload_dir": null,
+        "feat_shuffle_method": "latin",
+        "inference_config": null,
+        "kv_cache": true,
+        "model_path": "tabicl-classifier-v2-20260212.ckpt",
+        "n_estimators": 2,
+        "n_jobs": 1,
+        "norm_methods": null,
+        "offload_mode": "auto",
+        "outlier_threshold": 4.0,
+        "random_state": 42,
+        "softmax_temperature": 0.9,
+        "support_many_classes": true,
+        "use_amp": "auto",
+        "use_fa3": "auto",
+        "verbose": false
+      },
+      "validation_ap": 0.08379567907336369,
+      "selection_ap": 0.09808074454079888,
+      "calibration_seconds": 0.0011813752353191376,
+      "sigmoid_slope": 0.8418520422222346,
+      "sigmoid_intercept": -0.508986550159903,
+      "checkpoint": {
+        "repository": "jingang/TabICL",
+        "revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+        "filename": "tabicl-classifier-v2-20260212.ckpt",
+        "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0"
+      }
+    },
+    "tabpfn_v2": {
+      "fit_seconds": 0.029860209207981825,
+      "parameters": {
+        "auto_scale_n_estimators": true,
+        "average_before_softmax": "auto",
+        "balance_probabilities": false,
+        "categorical_features_indices": null,
+        "device": "cpu",
+        "differentiable_input": false,
+        "enable_torch_compile": false,
+        "eval_metric": null,
+        "fit_mode": "fit_preprocessors",
+        "group_col": null,
+        "ignore_pretraining_limits": false,
+        "inference_config": null,
+        "inference_precision": "auto",
+        "keep_cache_on_device": true,
+        "kv_cache_on_host": null,
+        "kv_cache_precision": null,
+        "memory_saving_mode": "auto",
+        "model_path": "tabpfn-v2-classifier-v2_default.ckpt",
+        "n_estimators": 2,
+        "n_jobs": null,
+        "n_preprocessing_jobs": 1,
+        "presets": null,
+        "random_state": 42,
+        "show_progress_bar": false,
+        "softmax_temperature": "auto",
+        "tuning_config": null
+      },
+      "validation_ap": 0.13475704327638813,
+      "selection_ap": 0.16759367542956433,
+      "calibration_seconds": 0.001514500007033348,
+      "sigmoid_slope": 2.7506006020556506,
+      "sigmoid_intercept": 4.366925715634009,
+      "checkpoint": {
+        "repository": "Prior-Labs/TabPFN-v2-clf",
+        "revision": "275f19d2add9c2c0de38f9ebaded3856599fa2e7",
+        "filename": "tabpfn-v2-classifier-v2_default.ckpt",
+        "sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "device": "cpu",
+    "versions": {
+      "numpy": "2.1.3",
+      "scipy": "1.15.3",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.9.1",
+      "tabm": "0.0.3",
+      "tabicl": "2.2.1",
+      "tabpfn": "10.3.0",
+      "xgboost": "3.1.2",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.8"
+    }
+  }
+}

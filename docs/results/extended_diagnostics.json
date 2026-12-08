@@ -1,0 +1,125 @@
+{
+  "optuna": {
+    "params": {
+      "C": 0.00023560022454739078
+    },
+    "cv_ap": 0.14299961843749595
+  },
+  "stack": {
+    "roc_auc": 0.5675577093024385,
+    "average_precision": 0.09089080345228144,
+    "brier": 0.07007196277336691,
+    "prevalence": 0.07583712518959282
+  },
+  "linear": {
+    "roc_auc": 0.6154850300564225,
+    "average_precision": 0.11872970257403835,
+    "brier": 0.06965871379230852,
+    "prevalence": 0.07583712518959282
+  },
+  "conformal": {
+    "coverage": 0.888694434721736,
+    "mean_set_size": 0.9618480924046202,
+    "empty_rate": 0.03815190759537977,
+    "singleton_rate": 0.9618480924046202,
+    "ambiguous_rate": 0.0,
+    "by_class": {
+      "0": {
+        "rows": 7921,
+        "coverage": 0.9616210074485545
+      },
+      "1": {
+        "rows": 650,
+        "coverage": 0.0
+      }
+    },
+    "nominal": 0.9,
+    "calibration_rows": 988,
+    "threshold": 0.07807654456986468,
+    "note": "Temporal dependence limits guarantees"
+  },
+  "shap_diagnostics": {
+    "rows": 1400,
+    "max_log_odds_residual": 4.440892098500626e-16,
+    "top_five_by_month": {
+      "2025-03-01": [
+        "numeric__satisfaction_score",
+        "numeric__tenure_months",
+        "numeric__features_adopted",
+        "numeric__engagement_mean_3m",
+        "numeric__engagement"
+      ],
+      "2025-04-01": [
+        "numeric__tenure_months",
+        "numeric__satisfaction_score",
+        "numeric__features_adopted",
+        "numeric__engagement_mean_3m",
+        "numeric__engagement"
+      ],
+      "2025-05-01": [
+        "numeric__tenure_months",
+        "numeric__features_adopted",
+        "numeric__satisfaction_score",
+        "numeric__engagement_mean_3m",
+        "numeric__engagement"
+      ],
+      "2025-06-01": [
+        "numeric__satisfaction_score",
+        "numeric__tenure_months",
+        "numeric__features_adopted",
+        "numeric__engagement_mean_3m",
+        "numeric__engagement"
+      ],
+      "2025-07-01": [
+        "numeric__tenure_months",
+        "numeric__satisfaction_score",
+        "numeric__features_adopted",
+        "numeric__engagement_mean_3m",
+        "numeric__usage_mean_6m"
+      ],
+      "2025-08-01": [
+        "numeric__tenure_months",
+        "numeric__satisfaction_score",
+        "numeric__features_adopted",
+        "numeric__engagement_mean_3m",
+        "numeric__engagement"
+      ],
+      "2025-09-01": [
+        "numeric__tenure_months",
+        "numeric__satisfaction_score",
+        "numeric__features_adopted",
+        "numeric__engagement_mean_3m",
+        "numeric__engagement"
+      ]
+    }
+  },
+  "shap_mean_absolute": {
+    "numeric__seats": 0.005477128779506157,
+    "numeric__engagement": 0.018088243476441505,
+    "numeric__engagement_change": 0.004336664962364043,
+    "numeric__engagement_mean_3m": 0.018811070072580177,
+    "numeric__tickets_3m": 0.007841470377911804,
+    "numeric__failures_3m": 0.0018227222983722316,
+    "numeric__tenure_months": 0.024751866567156538,
+    "numeric__contracted_mrr": 0.004169151444335831,
+    "numeric__usage_mean_6m": 0.017371700080997678,
+    "numeric__usage_std_6m": 0.007146310758190344,
+    "numeric__usage_delta_3m": 0.004911317401810932,
+    "numeric__usage_observed_3m": 0.0007683186453597215,
+    "numeric__tickets_observed_3m": 0.0006172126934323474,
+    "numeric__features_adopted": 0.021896153239011756,
+    "numeric__open_tickets": 0.009975063311988453,
+    "numeric__resolved_tickets": 0.008910649808854948,
+    "numeric__satisfaction_score": 0.02269967358847195,
+    "numeric__onboarding_completion": 0.004876090814813099,
+    "numeric__missingindicator_engagement": 0.002416888060336776,
+    "numeric__missingindicator_engagement_mean_3m": 0.00011108669994608296,
+    "numeric__missingindicator_tickets_3m": 7.824095296918276e-05,
+    "numeric__missingindicator_usage_mean_6m": 0.00012132597749526368,
+    "numeric__missingindicator_usage_std_6m": 0.00012132597749526368,
+    "numeric__missingindicator_usage_delta_3m": 0.007148538934686081,
+    "plan__plan_enterprise": 0.0003344541246938506,
+    "plan__plan_growth": 0.0005452987400020446,
+    "plan__plan_starter": 0.0015561430291770875
+  }
+}

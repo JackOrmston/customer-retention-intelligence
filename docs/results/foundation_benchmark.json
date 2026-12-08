@@ -1,0 +1,1181 @@
+{
+  "mode": "foundation",
+  "development_seed": 73,
+  "final_seeds": [
+    404,
+    505,
+    606,
+    707,
+    808
+  ],
+  "development_rows": {
+    "train": 768,
+    "validation": 512,
+    "calibration": 512
+  },
+  "selection": "logistic",
+  "candidates": {
+    "logistic": {
+      "fit_seconds": 0.004695875104516745,
+      "parameters": {
+        "C": 0.00033615658217943465,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 1000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": null,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation_ap": 0.14385436499411924,
+      "selection_ap": 0.20581193110295584,
+      "calibration_seconds": 0.0011651250533759594,
+      "sigmoid_slope": 14.308277811308828,
+      "sigmoid_intercept": 30.114236216064214
+    },
+    "tabicl_v2": {
+      "fit_seconds": 1.3548701251856983,
+      "parameters": {
+        "allow_auto_download": false,
+        "average_logits": true,
+        "batch_size": 1,
+        "checkpoint_version": "tabicl-classifier-v2-20260212.ckpt",
+        "class_shuffle_method": "shift",
+        "device": "cpu",
+        "disk_offload_dir": null,
+        "feat_shuffle_method": "latin",
+        "inference_config": null,
+        "kv_cache": true,
+        "model_path": "tabicl-classifier-v2-20260212.ckpt",
+        "n_estimators": 2,
+        "n_jobs": 1,
+        "norm_methods": null,
+        "offload_mode": "auto",
+        "outlier_threshold": 4.0,
+        "random_state": 42,
+        "softmax_temperature": 0.9,
+        "support_many_classes": true,
+        "use_amp": "auto",
+        "use_fa3": "auto",
+        "verbose": false
+      },
+      "validation_ap": 0.08379567907336369,
+      "selection_ap": 0.09808074454079888,
+      "calibration_seconds": 0.0011813752353191376,
+      "sigmoid_slope": 0.8418520422222346,
+      "sigmoid_intercept": -0.508986550159903,
+      "checkpoint": {
+        "repository": "jingang/TabICL",
+        "revision": "4dcd344ece2c00be9e831fdd35bed57b5ad83e19",
+        "filename": "tabicl-classifier-v2-20260212.ckpt",
+        "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0"
+      }
+    },
+    "tabpfn_v2": {
+      "fit_seconds": 0.029860209207981825,
+      "parameters": {
+        "auto_scale_n_estimators": true,
+        "average_before_softmax": "auto",
+        "balance_probabilities": false,
+        "categorical_features_indices": null,
+        "device": "cpu",
+        "differentiable_input": false,
+        "enable_torch_compile": false,
+        "eval_metric": null,
+        "fit_mode": "fit_preprocessors",
+        "group_col": null,
+        "ignore_pretraining_limits": false,
+        "inference_config": null,
+        "inference_precision": "auto",
+        "keep_cache_on_device": true,
+        "kv_cache_on_host": null,
+        "kv_cache_precision": null,
+        "memory_saving_mode": "auto",
+        "model_path": "tabpfn-v2-classifier-v2_default.ckpt",
+        "n_estimators": 2,
+        "n_jobs": null,
+        "n_preprocessing_jobs": 1,
+        "presets": null,
+        "random_state": 42,
+        "show_progress_bar": false,
+        "softmax_temperature": "auto",
+        "tuning_config": null
+      },
+      "validation_ap": 0.13475704327638813,
+      "selection_ap": 0.16759367542956433,
+      "calibration_seconds": 0.001514500007033348,
+      "sigmoid_slope": 2.7506006020556506,
+      "sigmoid_intercept": 4.366925715634009,
+      "checkpoint": {
+        "repository": "Prior-Labs/TabPFN-v2-clf",
+        "revision": "275f19d2add9c2c0de38f9ebaded3856599fa2e7",
+        "filename": "tabpfn-v2-classifier-v2_default.ckpt",
+        "sha256": "cf8c519c01eaf1613ee91239006d57b1c806ff5f23ac1aeb1315ba1015210e49"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "device": "cpu",
+    "versions": {
+      "numpy": "2.1.3",
+      "scipy": "1.15.3",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.9.1",
+      "tabm": "0.0.3",
+      "tabicl": "2.2.1",
+      "tabpfn": "10.3.0",
+      "xgboost": "3.1.2",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.8"
+    }
+  },
+  "populations": [
+    {
+      "seed": 404,
+      "rows": 512,
+      "organisations": 459,
+      "models": {
+        "logistic": {
+          "raw": {
+            "roc_auc": 0.6856195950494538,
+            "average_precision": 0.19671952727789013,
+            "brier": 0.07352929940634628,
+            "prevalence": 0.080078125,
+            "log_loss": 0.2781994278009784,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 15,
+            "outreach_precision": 0.1485148514851485,
+            "outreach_recall": 0.36585365853658536,
+            "outreach_lift": 1.85465612990713,
+            "outreach_mrr": 80148.0,
+            "outreach_churned_mrr": 8304.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 511,
+                "mean_probability": 0.09191280992603428,
+                "event_rate": 0.08023483365949119
+              },
+              {
+                "bin": 1,
+                "rows": 1,
+                "mean_probability": 0.10014158956125375,
+                "event_rate": 0.0
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6856195950494538,
+            "average_precision": 0.19671952727789013,
+            "brier": 0.0710266533081081,
+            "prevalence": 0.080078125,
+            "log_loss": 0.26370712746069785,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 15,
+            "outreach_precision": 0.1485148514851485,
+            "outreach_recall": 0.36585365853658536,
+            "outreach_lift": 1.85465612990713,
+            "outreach_mrr": 80148.0,
+            "outreach_churned_mrr": 8304.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 432,
+                "mean_probability": 0.059099273086927695,
+                "event_rate": 0.0625
+              },
+              {
+                "bin": 1,
+                "rows": 77,
+                "mean_probability": 0.13327854496832284,
+                "event_rate": 0.16883116883116883
+              },
+              {
+                "bin": 2,
+                "rows": 3,
+                "mean_probability": 0.20854966894299123,
+                "event_rate": 0.3333333333333333
+              }
+            ]
+          },
+          "inference_seconds": 0.0012588747777044773
+        },
+        "tabicl_v2": {
+          "raw": {
+            "roc_auc": 0.6117238879395164,
+            "average_precision": 0.11901545591611155,
+            "brier": 0.0729290971682224,
+            "prevalence": 0.080078125,
+            "log_loss": 0.2736618171110874,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 13,
+            "outreach_precision": 0.12871287128712872,
+            "outreach_recall": 0.3170731707317073,
+            "outreach_lift": 1.6073686459195127,
+            "outreach_mrr": 77284.0,
+            "outreach_churned_mrr": 5472.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 416,
+                "mean_probability": 0.06774558126926422,
+                "event_rate": 0.0673076923076923
+              },
+              {
+                "bin": 1,
+                "rows": 96,
+                "mean_probability": 0.11455228179693222,
+                "event_rate": 0.13541666666666666
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6117238879395164,
+            "average_precision": 0.11901545591611155,
+            "brier": 0.07311701001747473,
+            "prevalence": 0.080078125,
+            "log_loss": 0.2748702254742591,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 13,
+            "outreach_precision": 0.12871287128712872,
+            "outreach_recall": 0.3170731707317073,
+            "outreach_lift": 1.6073686459195127,
+            "outreach_mrr": 77284.0,
+            "outreach_churned_mrr": 5472.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 483,
+                "mean_probability": 0.06598050783754207,
+                "event_rate": 0.08074534161490683
+              },
+              {
+                "bin": 1,
+                "rows": 29,
+                "mean_probability": 0.10861568391574555,
+                "event_rate": 0.06896551724137931
+              }
+            ]
+          },
+          "inference_seconds": 0.6093376250937581
+        },
+        "tabpfn_v2": {
+          "raw": {
+            "roc_auc": 0.6636631971415257,
+            "average_precision": 0.15583284359065358,
+            "brier": 0.07299981041334612,
+            "prevalence": 0.080078125,
+            "log_loss": 0.2741622303891415,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 15,
+            "outreach_precision": 0.1485148514851485,
+            "outreach_recall": 0.36585365853658536,
+            "outreach_lift": 1.85465612990713,
+            "outreach_mrr": 103316.0,
+            "outreach_churned_mrr": 8304.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 512,
+                "mean_probability": 0.07233741879463196,
+                "event_rate": 0.080078125
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6636631971415257,
+            "average_precision": 0.15583284359065358,
+            "brier": 0.07224504017962285,
+            "prevalence": 0.080078125,
+            "log_loss": 0.26911450188617614,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 15,
+            "outreach_precision": 0.1485148514851485,
+            "outreach_recall": 0.36585365853658536,
+            "outreach_lift": 1.85465612990713,
+            "outreach_mrr": 103316.0,
+            "outreach_churned_mrr": 8304.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 437,
+                "mean_probability": 0.06143797141815161,
+                "event_rate": 0.06178489702517163
+              },
+              {
+                "bin": 1,
+                "rows": 75,
+                "mean_probability": 0.11003506408033045,
+                "event_rate": 0.18666666666666668
+              }
+            ]
+          },
+          "inference_seconds": 6.392175583168864
+        }
+      }
+    },
+    {
+      "seed": 505,
+      "rows": 512,
+      "organisations": 459,
+      "models": {
+        "logistic": {
+          "raw": {
+            "roc_auc": 0.6354032833690222,
+            "average_precision": 0.1554957715169497,
+            "brier": 0.08000400617011523,
+            "prevalence": 0.087890625,
+            "log_loss": 0.29666631689794565,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 16,
+            "outreach_precision": 0.1568627450980392,
+            "outreach_recall": 0.35555555555555557,
+            "outreach_lift": 1.7845373891001268,
+            "outreach_mrr": 68408.0,
+            "outreach_churned_mrr": 7764.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 511,
+                "mean_probability": 0.09188545332767468,
+                "event_rate": 0.08610567514677103
+              },
+              {
+                "bin": 1,
+                "rows": 1,
+                "mean_probability": 0.1002444431654676,
+                "event_rate": 1.0
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6354032833690222,
+            "average_precision": 0.1554957715169497,
+            "brier": 0.07934545693693278,
+            "prevalence": 0.087890625,
+            "log_loss": 0.292123826846059,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 16,
+            "outreach_precision": 0.1568627450980392,
+            "outreach_recall": 0.35555555555555557,
+            "outreach_lift": 1.7845373891001268,
+            "outreach_mrr": 68408.0,
+            "outreach_churned_mrr": 7764.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 446,
+                "mean_probability": 0.06009123409199369,
+                "event_rate": 0.08071748878923767
+              },
+              {
+                "bin": 1,
+                "rows": 62,
+                "mean_probability": 0.13462341605664704,
+                "event_rate": 0.12903225806451613
+              },
+              {
+                "bin": 2,
+                "rows": 4,
+                "mean_probability": 0.2077547897556412,
+                "event_rate": 0.25
+              }
+            ]
+          },
+          "inference_seconds": 0.0011220830492675304
+        },
+        "tabicl_v2": {
+          "raw": {
+            "roc_auc": 0.5903878182250774,
+            "average_precision": 0.13165269594277107,
+            "brier": 0.07966388219088182,
+            "prevalence": 0.087890625,
+            "log_loss": 0.2950723654933374,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 13,
+            "outreach_precision": 0.12745098039215685,
+            "outreach_recall": 0.28888888888888886,
+            "outreach_lift": 1.449936628643853,
+            "outreach_mrr": 78204.0,
+            "outreach_churned_mrr": 5736.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 410,
+                "mean_probability": 0.06596045941114426,
+                "event_rate": 0.07804878048780488
+              },
+              {
+                "bin": 1,
+                "rows": 102,
+                "mean_probability": 0.11451423168182373,
+                "event_rate": 0.12745098039215685
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.5903878182250774,
+            "average_precision": 0.13165269594277107,
+            "brier": 0.07996834512142609,
+            "prevalence": 0.087890625,
+            "log_loss": 0.2969290728573511,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 13,
+            "outreach_precision": 0.12745098039215685,
+            "outreach_recall": 0.28888888888888886,
+            "outreach_lift": 1.449936628643853,
+            "outreach_mrr": 78204.0,
+            "outreach_churned_mrr": 5736.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 479,
+                "mean_probability": 0.06499551030108552,
+                "event_rate": 0.08350730688935282
+              },
+              {
+                "bin": 1,
+                "rows": 33,
+                "mean_probability": 0.10691540838263923,
+                "event_rate": 0.15151515151515152
+              }
+            ]
+          },
+          "inference_seconds": 0.616458207834512
+        },
+        "tabpfn_v2": {
+          "raw": {
+            "roc_auc": 0.5916250297406614,
+            "average_precision": 0.11670410083863851,
+            "brier": 0.08005652942531552,
+            "prevalence": 0.087890625,
+            "log_loss": 0.29680663979677235,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 12,
+            "outreach_precision": 0.11764705882352941,
+            "outreach_recall": 0.26666666666666666,
+            "outreach_lift": 1.3384030418250952,
+            "outreach_mrr": 71368.0,
+            "outreach_churned_mrr": 7608.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 512,
+                "mean_probability": 0.07210291922092438,
+                "event_rate": 0.087890625
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.5916250297406614,
+            "average_precision": 0.11670410083863851,
+            "brier": 0.08007382505945222,
+            "prevalence": 0.087890625,
+            "log_loss": 0.29753648172787894,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 12,
+            "outreach_precision": 0.11764705882352941,
+            "outreach_recall": 0.26666666666666666,
+            "outreach_lift": 1.3384030418250952,
+            "outreach_mrr": 71368.0,
+            "outreach_churned_mrr": 7608.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 441,
+                "mean_probability": 0.06096251130621096,
+                "event_rate": 0.08163265306122448
+              },
+              {
+                "bin": 1,
+                "rows": 71,
+                "mean_probability": 0.1126398767577769,
+                "event_rate": 0.1267605633802817
+              }
+            ]
+          },
+          "inference_seconds": 6.359418542124331
+        }
+      }
+    },
+    {
+      "seed": 606,
+      "rows": 512,
+      "organisations": 452,
+      "models": {
+        "logistic": {
+          "raw": {
+            "roc_auc": 0.7009747364233141,
+            "average_precision": 0.28887268216717893,
+            "brier": 0.09568454866933276,
+            "prevalence": 0.107421875,
+            "log_loss": 0.33989316009386983,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 26,
+            "outreach_precision": 0.2549019607843137,
+            "outreach_recall": 0.4727272727272727,
+            "outreach_lift": 2.372162104816465,
+            "outreach_mrr": 67872.0,
+            "outreach_churned_mrr": 12900.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 505,
+                "mean_probability": 0.09204080541712523,
+                "event_rate": 0.100990099009901
+              },
+              {
+                "bin": 1,
+                "rows": 7,
+                "mean_probability": 0.10038576229919006,
+                "event_rate": 0.5714285714285714
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.7009747364233141,
+            "average_precision": 0.28887268216717893,
+            "brier": 0.09211867594973516,
+            "prevalence": 0.107421875,
+            "log_loss": 0.3228642126017196,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 26,
+            "outreach_precision": 0.2549019607843137,
+            "outreach_recall": 0.4727272727272727,
+            "outreach_lift": 2.372162104816465,
+            "outreach_mrr": 67872.0,
+            "outreach_churned_mrr": 12900.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 418,
+                "mean_probability": 0.0597952747198422,
+                "event_rate": 0.07416267942583732
+              },
+              {
+                "bin": 1,
+                "rows": 84,
+                "mean_probability": 0.12883254279144762,
+                "event_rate": 0.23809523809523808
+              },
+              {
+                "bin": 2,
+                "rows": 10,
+                "mean_probability": 0.21580241857270804,
+                "event_rate": 0.4
+              }
+            ]
+          },
+          "inference_seconds": 0.0010947915725409985
+        },
+        "tabicl_v2": {
+          "raw": {
+            "roc_auc": 0.6561766461110006,
+            "average_precision": 0.15987226169277807,
+            "brier": 0.09504994363743877,
+            "prevalence": 0.107421875,
+            "log_loss": 0.3354415790737326,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 19,
+            "outreach_precision": 0.18627450980392157,
+            "outreach_recall": 0.34545454545454546,
+            "outreach_lift": 1.7335030765966477,
+            "outreach_mrr": 77212.0,
+            "outreach_churned_mrr": 4284.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 410,
+                "mean_probability": 0.06714975088834763,
+                "event_rate": 0.09024390243902439
+              },
+              {
+                "bin": 1,
+                "rows": 102,
+                "mean_probability": 0.11470486223697662,
+                "event_rate": 0.17647058823529413
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6561766461110006,
+            "average_precision": 0.15987226169277807,
+            "brier": 0.09591950118552722,
+            "prevalence": 0.107421875,
+            "log_loss": 0.3407655224567251,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 19,
+            "outreach_precision": 0.18627450980392157,
+            "outreach_recall": 0.34545454545454546,
+            "outreach_lift": 1.7335030765966477,
+            "outreach_mrr": 77212.0,
+            "outreach_churned_mrr": 4284.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 481,
+                "mean_probability": 0.06599268426790836,
+                "event_rate": 0.10187110187110188
+              },
+              {
+                "bin": 1,
+                "rows": 31,
+                "mean_probability": 0.10665398221539593,
+                "event_rate": 0.1935483870967742
+              }
+            ]
+          },
+          "inference_seconds": 0.6110592498444021
+        },
+        "tabpfn_v2": {
+          "raw": {
+            "roc_auc": 0.7053113188780585,
+            "average_precision": 0.2606302565047118,
+            "brier": 0.09574708980186455,
+            "prevalence": 0.107421875,
+            "log_loss": 0.3396991033169119,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 26,
+            "outreach_precision": 0.2549019607843137,
+            "outreach_recall": 0.4727272727272727,
+            "outreach_lift": 2.372162104816465,
+            "outreach_mrr": 76576.0,
+            "outreach_churned_mrr": 11196.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 512,
+                "mean_probability": 0.0730392187833786,
+                "event_rate": 0.107421875
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.7053113188780585,
+            "average_precision": 0.2606302565047118,
+            "brier": 0.09403153734197263,
+            "prevalence": 0.107421875,
+            "log_loss": 0.3301972722532849,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 26,
+            "outreach_precision": 0.2549019607843137,
+            "outreach_recall": 0.4727272727272727,
+            "outreach_lift": 2.372162104816465,
+            "outreach_mrr": 76576.0,
+            "outreach_churned_mrr": 11196.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 423,
+                "mean_probability": 0.06191734264868313,
+                "event_rate": 0.06855791962174941
+              },
+              {
+                "bin": 1,
+                "rows": 89,
+                "mean_probability": 0.11227130182298135,
+                "event_rate": 0.29213483146067415
+              }
+            ]
+          },
+          "inference_seconds": 6.342797875404358
+        }
+      }
+    },
+    {
+      "seed": 707,
+      "rows": 512,
+      "organisations": 460,
+      "models": {
+        "logistic": {
+          "raw": {
+            "roc_auc": 0.7146942110177404,
+            "average_precision": 0.17772430260585295,
+            "brier": 0.06556575532966258,
+            "prevalence": 0.0703125,
+            "log_loss": 0.25586177086712636,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 17,
+            "outreach_precision": 0.16831683168316833,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.3933666319307196,
+            "outreach_mrr": 63808.0,
+            "outreach_churned_mrr": 10680.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 512,
+                "mean_probability": 0.0917604987910722,
+                "event_rate": 0.0703125
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.7146942110177404,
+            "average_precision": 0.17772430260585295,
+            "brier": 0.06282936228288236,
+            "prevalence": 0.0703125,
+            "log_loss": 0.23777088882941538,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 17,
+            "outreach_precision": 0.16831683168316833,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.3933666319307196,
+            "outreach_mrr": 63808.0,
+            "outreach_churned_mrr": 10680.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 455,
+                "mean_probability": 0.060061819124977295,
+                "event_rate": 0.05934065934065934
+              },
+              {
+                "bin": 1,
+                "rows": 53,
+                "mean_probability": 0.12970878907331038,
+                "event_rate": 0.1509433962264151
+              },
+              {
+                "bin": 2,
+                "rows": 4,
+                "mean_probability": 0.20569130324847792,
+                "event_rate": 0.25
+              }
+            ]
+          },
+          "inference_seconds": 0.0012311669997870922
+        },
+        "tabicl_v2": {
+          "raw": {
+            "roc_auc": 0.6388305322128852,
+            "average_precision": 0.11299758166903512,
+            "brier": 0.06447208097224424,
+            "prevalence": 0.0703125,
+            "log_loss": 0.24789302635859586,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 13,
+            "outreach_precision": 0.12871287128712872,
+            "outreach_recall": 0.3611111111111111,
+            "outreach_lift": 1.8302215420646681,
+            "outreach_mrr": 77172.0,
+            "outreach_churned_mrr": 7680.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 440,
+                "mean_probability": 0.06602997332811356,
+                "event_rate": 0.06363636363636363
+              },
+              {
+                "bin": 1,
+                "rows": 72,
+                "mean_probability": 0.1146722137928009,
+                "event_rate": 0.1111111111111111
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6388305322128852,
+            "average_precision": 0.11299758166903512,
+            "brier": 0.06460213037350701,
+            "prevalence": 0.0703125,
+            "log_loss": 0.24856671794407315,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 13,
+            "outreach_precision": 0.12871287128712872,
+            "outreach_recall": 0.3611111111111111,
+            "outreach_lift": 1.8302215420646681,
+            "outreach_mrr": 77172.0,
+            "outreach_churned_mrr": 7680.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 490,
+                "mean_probability": 0.06370618896884236,
+                "event_rate": 0.06938775510204082
+              },
+              {
+                "bin": 1,
+                "rows": 22,
+                "mean_probability": 0.10827008049919144,
+                "event_rate": 0.09090909090909091
+              }
+            ]
+          },
+          "inference_seconds": 0.6351481671445072
+        },
+        "tabpfn_v2": {
+          "raw": {
+            "roc_auc": 0.6839985994397759,
+            "average_precision": 0.1368690805676221,
+            "brier": 0.06462760591968547,
+            "prevalence": 0.0703125,
+            "log_loss": 0.2489888165602392,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 17,
+            "outreach_precision": 0.16831683168316833,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.3933666319307196,
+            "outreach_mrr": 72728.0,
+            "outreach_churned_mrr": 11592.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 512,
+                "mean_probability": 0.07142551243305206,
+                "event_rate": 0.0703125
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6839985994397759,
+            "average_precision": 0.1368690805676221,
+            "brier": 0.06380010135951553,
+            "prevalence": 0.0703125,
+            "log_loss": 0.2426839490756531,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 101,
+            "outreach_events": 17,
+            "outreach_precision": 0.16831683168316833,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.3933666319307196,
+            "outreach_mrr": 72728.0,
+            "outreach_churned_mrr": 11592.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 447,
+                "mean_probability": 0.05986116153690933,
+                "event_rate": 0.058165548098434
+              },
+              {
+                "bin": 1,
+                "rows": 65,
+                "mean_probability": 0.10980722542106913,
+                "event_rate": 0.15384615384615385
+              }
+            ]
+          },
+          "inference_seconds": 6.4259032919071615
+        }
+      }
+    },
+    {
+      "seed": 808,
+      "rows": 512,
+      "organisations": 450,
+      "models": {
+        "logistic": {
+          "raw": {
+            "roc_auc": 0.6820728291316527,
+            "average_precision": 0.26144574460212056,
+            "brier": 0.06553362382464716,
+            "prevalence": 0.0703125,
+            "log_loss": 0.25569337208181314,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 17,
+            "outreach_precision": 0.16666666666666666,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.369291338582677,
+            "outreach_mrr": 64136.0,
+            "outreach_churned_mrr": 5664.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 508,
+                "mean_probability": 0.09187876054397213,
+                "event_rate": 0.06496062992125984
+              },
+              {
+                "bin": 1,
+                "rows": 4,
+                "mean_probability": 0.10029252735165159,
+                "event_rate": 0.75
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6820728291316527,
+            "average_precision": 0.26144574460212056,
+            "brier": 0.061846969792880374,
+            "prevalence": 0.0703125,
+            "log_loss": 0.23563686960362024,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 17,
+            "outreach_precision": 0.16666666666666666,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.369291338582677,
+            "outreach_mrr": 64136.0,
+            "outreach_churned_mrr": 5664.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 440,
+                "mean_probability": 0.05998219319902327,
+                "event_rate": 0.04772727272727273
+              },
+              {
+                "bin": 1,
+                "rows": 66,
+                "mean_probability": 0.13314748505002313,
+                "event_rate": 0.16666666666666666
+              },
+              {
+                "bin": 2,
+                "rows": 6,
+                "mean_probability": 0.21311236148643006,
+                "event_rate": 0.6666666666666666
+              }
+            ]
+          },
+          "inference_seconds": 0.0011545419692993164
+        },
+        "tabicl_v2": {
+          "raw": {
+            "roc_auc": 0.689484126984127,
+            "average_precision": 0.14553858476850545,
+            "brier": 0.06377216131345419,
+            "prevalence": 0.0703125,
+            "log_loss": 0.2433935090920782,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 16,
+            "outreach_precision": 0.1568627450980392,
+            "outreach_recall": 0.4444444444444444,
+            "outreach_lift": 2.2299212598425195,
+            "outreach_mrr": 63796.0,
+            "outreach_churned_mrr": 10004.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 403,
+                "mean_probability": 0.06638510525226593,
+                "event_rate": 0.04466501240694789
+              },
+              {
+                "bin": 1,
+                "rows": 109,
+                "mean_probability": 0.11569040268659592,
+                "event_rate": 0.1651376146788991
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.689484126984127,
+            "average_precision": 0.14553858476850545,
+            "brier": 0.06401009858285106,
+            "prevalence": 0.0703125,
+            "log_loss": 0.2443372534011817,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 16,
+            "outreach_precision": 0.1568627450980392,
+            "outreach_recall": 0.4444444444444444,
+            "outreach_lift": 2.2299212598425195,
+            "outreach_mrr": 63796.0,
+            "outreach_churned_mrr": 10004.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 476,
+                "mean_probability": 0.06568146526946977,
+                "event_rate": 0.06302521008403361
+              },
+              {
+                "bin": 1,
+                "rows": 36,
+                "mean_probability": 0.10769855444934863,
+                "event_rate": 0.16666666666666666
+              }
+            ]
+          },
+          "inference_seconds": 0.6216405415907502
+        },
+        "tabpfn_v2": {
+          "raw": {
+            "roc_auc": 0.6775793650793651,
+            "average_precision": 0.2013424117445149,
+            "brier": 0.06463990809154374,
+            "prevalence": 0.0703125,
+            "log_loss": 0.2492547288340963,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 17,
+            "outreach_precision": 0.16666666666666666,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.369291338582677,
+            "outreach_mrr": 84304.0,
+            "outreach_churned_mrr": 13196.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 512,
+                "mean_probability": 0.07253824919462204,
+                "event_rate": 0.0703125
+              }
+            ]
+          },
+          "calibrated": {
+            "roc_auc": 0.6775793650793651,
+            "average_precision": 0.2013424117445149,
+            "brier": 0.06370649506017396,
+            "prevalence": 0.0703125,
+            "log_loss": 0.24328823914535724,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "outreach_rows": 102,
+            "outreach_events": 17,
+            "outreach_precision": 0.16666666666666666,
+            "outreach_recall": 0.4722222222222222,
+            "outreach_lift": 2.369291338582677,
+            "outreach_mrr": 84304.0,
+            "outreach_churned_mrr": 13196.0,
+            "reliability": [
+              {
+                "bin": 0,
+                "rows": 447,
+                "mean_probability": 0.06271896947859075,
+                "event_rate": 0.049217002237136466
+              },
+              {
+                "bin": 1,
+                "rows": 65,
+                "mean_probability": 0.1132906453686955,
+                "event_rate": 0.2153846153846154
+              }
+            ]
+          },
+          "inference_seconds": 6.383388082962483
+        }
+      }
+    }
+  ],
+  "process_peak_rss_mib": 1563.203125,
+  "paired_raw_ap": {
+    "logistic": {
+      "mean_ap_ci95": [
+        0.17986392479327148,
+        0.2807080429850196
+      ],
+      "difference_vs_logistic_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "tabicl_v2": {
+      "mean_ap_ci95": [
+        0.1146436810452766,
+        0.17553761706054002
+      ],
+      "difference_vs_logistic_ci95": [
+        -0.12564455732189125,
+        -0.048837563135398596
+      ]
+    },
+    "tabpfn_v2": {
+      "mean_ap_ci95": [
+        0.1455730000930202,
+        0.23154057100798023
+      ],
+      "difference_vs_logistic_ci95": [
+        -0.07125741204406447,
+        -0.01633608157726329
+      ]
+    }
+  }
+}
