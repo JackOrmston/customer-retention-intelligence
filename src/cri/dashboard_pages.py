@@ -28,9 +28,12 @@ from cri.dashboard_ui import (
     PALETTE,
     PLAN_COLORS,
     RUST,
+    SLATE,
     TEAL,
     chart,
     count,
+    counted,
+    date_label,
     download,
     exact_values,
     line,
@@ -38,6 +41,7 @@ from cri.dashboard_ui import (
     month_select,
     page_heading,
     percent,
+    percentage_points,
     pounds,
     profile_history,
     signed_pounds,
@@ -48,15 +52,18 @@ from cri.survival_study import MAX_HORIZON
 NEW_CUSTOMERS = "#2F7068"
 CANCELLATIONS = "#C44E52"
 REVENUE_CHURN = "#7562A8"
+HISTORY_RANGES = {"All available history": None, "Last 3 months": 3,
+                  "Last 6 months": 6, "Last 12 months": 12}
+PROBABILITY_BANDS = [f"{start}–<{start + 10}%" for start in range(0, 90, 10)] + ["90–100%"]
 
 
 def executive() -> None:
     page_heading("Executive Overview", "Recurring revenue and customer movements for Forma.")
     data = load_business()
     selected = month_select(data.metrics.month)
-    metrics = data.metrics.loc[data.metrics.month.le(selected)]
-    current = metrics.iloc[-1]
-    previous = metrics.iloc[-2] if len(metrics) > 1 else None
+    history = data.metrics.loc[data.metrics.month.le(selected)]
+    current = history.iloc[-1]
+    previous = history.iloc[-2] if len(history) > 1 else None
     st.caption(f"KPIs, the MRR bridge and closing MRR by plan reflect {selected:%B %Y} "
                "at month end. Historical charts include observations through this month.")
     for group in [
@@ -76,8 +83,9 @@ def executive() -> None:
             delta = None
             if previous is not None and pd.notna(value) and pd.notna(previous[field]):
                 change = value - previous[field]
-                delta = f"{change * 100:+.1f} pp" if fmt is percent else (
-                    f"{'+' if change > 0 else '-' if change < 0 else ''}{fmt(abs(change))}"
+                delta = percentage_points(change) if fmt is percent else (
+                    signed_pounds(change) if fmt is pounds else
+                    f"{'+' if change > 0 else '−' if change < 0 else ''}{count(abs(change))}"
                 )
             col.metric(
                 label, fmt(value), delta,
@@ -91,18 +99,32 @@ def executive() -> None:
                "The annual recurring revenue (ARR) run rate is 12 × closing MRR. "
                "It annualises the current balance and represents neither actual annual "
                "revenue nor a forecast.")
-    st.caption(f"Historical trend period: {metrics.month.iloc[0]:%B %Y} – "
-               f"{metrics.month.iloc[-1]:%B %Y}.")
+    lookback = HISTORY_RANGES[st.selectbox("Historical trend range", HISTORY_RANGES, width=260)]
+    metrics = history if lookback is None else history.loc[
+        history.month.ge(selected - pd.DateOffset(months=lookback - 1))
+    ]
+    first_month = metrics.month.iloc[0]
+    period = f"{selected:%B %Y}" if first_month == selected else (
+        f"{first_month:%B %Y} – {selected:%B %Y}"
+    )
+    st.caption(f"Historical trend period: {period}. This range applies to recurring revenue, "
+               "customer movements and monthly churn.")
     cutoff = month_end(data.metrics.month.max(), -2).to_period("M").start_time
-    if selected >= cutoff:
-        st.info(f"The frozen synthetic generator stops new acquisition in its final three "
-                f"months ({cutoff:%B}–{data.metrics.month.max():%B %Y}). Cancellations reduce "
-                "recurring revenue without replacement acquisition during that period.")
-    left, right = st.columns(2)
+    acquisition_free = metrics.loc[metrics.month.ge(cutoff), "month"]
+    if not acquisition_free.empty:
+        shown_start = acquisition_free.iloc[0]
+        shown_period = f"{selected:%B %Y}" if shown_start == selected else (
+            f"{shown_start:%B %Y} – {selected:%B %Y}"
+        )
+        st.info(f"The synthetic generator stops acquisition in its final three months, "
+                f"so no new customers join in {shown_period}. Cancellations reduce recurring "
+                "revenue during that period.")
+    left, right = st.container(key="responsive_revenue").columns(2)
     with left:
         series = st.radio("Recurring revenue", ["MRR", "ARR run rate"], horizontal=True)
         field = {"MRR": "mrr", "ARR run rate": "arr"}[series]
-        chart(line(metrics, "month", field, markers=True).update_yaxes(title=f"{series} (£)"))
+        chart(line(metrics, "month", field, markers=True).update_yaxes(title=f"{series} (£)"),
+              pounds_axis=True)
         exact_values("Recurring revenue trend values", pd.DataFrame({
             "Month": metrics.month.dt.strftime("%B %Y"), f"{series} (£)": metrics[field].map(pounds)
         }))
@@ -121,9 +143,9 @@ def executive() -> None:
             text=amounts, hovertemplate="%{x}: %{text}<extra></extra>",
             increasing={"marker": {"color": TEAL}}, decreasing={"marker": {"color": RUST}},
             totals={"marker": {"color": "#456379"}},
-        )).update_yaxes(title="MRR (£)", tickprefix="£"))
+        )).update_yaxes(title="MRR (£)"), pounds_axis=True)
         exact_values("MRR bridge values", pd.DataFrame({"Stage": stages, "MRR": amounts}))
-    left, right = st.columns(2)
+    left, right = st.container(key="responsive_movements").columns(2)
     with left:
         st.markdown("**Customer movements**")
         movements = metrics.rename(columns={"new_customers": "New", "cancellations": "Cancelled"})
@@ -139,7 +161,8 @@ def executive() -> None:
         closing = data.silver.loc[data.silver.month.eq(selected) & ~data.silver.cancelled]
         plans = closing.groupby("plan", as_index=False).contracted_mrr.sum()
         chart(px.bar(plans, x="plan", y="contracted_mrr", color="plan", labels=LABELS,
-                     color_discrete_map=PLAN_COLORS).update_layout(showlegend=False))
+                     color_discrete_map=PLAN_COLORS).update_layout(showlegend=False),
+              pounds_axis=True)
         exact_values("Closing MRR by plan values", plans.assign(
             contracted_mrr=plans.contracted_mrr.map(pounds)).rename(columns=LABELS))
     st.markdown("**Monthly churn trends**")
@@ -165,7 +188,8 @@ def executive() -> None:
             "Customer churn uses opening organisations plus new joins. Customer and revenue "
             "retention track only the opening base. Revenue churn is the share of opening "
             "MRR cancelled, and gross revenue retention is its complement. Rates with an "
-            "empty denominator display a dash. Plans and prices remain fixed for each "
+               "empty denominator are undefined and show a dash in the cards. "
+               "Plans and prices remain fixed for each "
             "organisation in the simulator."
         )
 
@@ -194,7 +218,7 @@ def customers() -> None:
     all_plans = sorted(rows.plan.unique())
     max_tenure = int(rows.tenure_months.max())
     revision = st.session_state.get("customer_filter_revision", 0)
-    date_col, plan_col, tenure_col, reset_col = st.columns(
+    date_col, plan_col, tenure_col, reset_col = st.container(key="customer_filters").columns(
         [1.1, 1.65, 1.15, .8], vertical_alignment="bottom"
     )
     with date_col:
@@ -212,7 +236,7 @@ def customers() -> None:
     snapshot = active_customers(rows, month, plans, tenure)
     if snapshot.empty:
         st.info("No active organisations match these filters.")
-        st.caption("Records in current CSV export: 0.")
+        st.caption("The current CSV export contains 0 records.")
     else:
         snapshot["engagement"] = snapshot.active_users / snapshot.seats
         for col, (label, value) in zip(st.columns(4), [
@@ -223,9 +247,9 @@ def customers() -> None:
         ]):
             col.metric(label, value)
         st.caption(f"Usage measured for {snapshot.active_users.notna().sum():,} of "
-                   f"{len(snapshot):,} organisations. Engagement is the mean of "
+                   f"{counted(len(snapshot), 'organisation')}. Engagement is the mean of "
                    "observed organisation-level active users divided by licensed seats.")
-        left, right = st.columns(2)
+        left, right = st.container(key="responsive_customer_charts").columns(2)
         with left:
             st.markdown("**Organisations by plan**")
             plans_count = snapshot.groupby("plan", as_index=False).size()
@@ -234,17 +258,18 @@ def customers() -> None:
                          color_discrete_map=PLAN_COLORS))
         with right:
             st.markdown("**Tenure distribution**")
-            chart(px.histogram(snapshot, x="tenure_months", nbins=18,
-                               labels=LABELS, color_discrete_sequence=PALETTE))
+            chart(px.histogram(snapshot, x="tenure_months", nbins=18, labels=LABELS,
+                               color_discrete_sequence=PALETTE).update_yaxes(title="Organisations"))
         fields = list(SEGMENT_MEASURES)
         st.subheader("Segment health")
         field = st.selectbox("Segment measure", fields, format_func=LABELS.get)
         definition, value_format = SEGMENT_MEASURES[field]
         groups = snapshot.groupby("plan")[field].agg(["mean", "count", "size"]).reset_index()
         observed = int(groups["count"].sum())
-        st.caption(f"{definition} Observed for {observed:,} of {len(snapshot):,} eligible "
-                   f"organisations. Means use observed values. "
-                   f"{len(snapshot) - observed:,} missing measurements are excluded.")
+        missing = counted(len(snapshot) - observed, "missing measurement")
+        st.caption(f"{definition} Observed for {observed:,} of "
+                   f"{counted(len(snapshot), 'eligible organisation')}. "
+                   f"Means use observed values ({missing} excluded).")
         chart(px.bar(groups, x="plan", y="mean", color="plan", hover_data=["count", "size"],
                      labels={"mean": f"Mean {LABELS[field].lower()}", "plan": "Plan",
                              "count": "Observed organisations", "size": "Eligible organisations"},
@@ -265,7 +290,7 @@ def customers() -> None:
         directory = snapshot.loc[
             snapshot.organisation_id.str.contains(query, case=False, regex=False)
         ]
-        st.caption(f"Records in current CSV export: {len(directory):,}.")
+        st.caption(f"The current CSV export contains {counted(len(directory), 'record')}.")
         if directory.empty:
             st.info("No organisations match that search.")
         else:
@@ -288,23 +313,24 @@ def customers() -> None:
         st.info("No join cohorts are available for these plans.")
     else:
         chart(px.imshow(
-            cohorts, x=cohorts.columns, y=cohorts.index.strftime("%Y-%m"),
+            cohorts, x=cohorts.columns, y=cohorts.index.strftime("%b %Y"),
             aspect="auto", zmin=0, zmax=1,
             labels={"x": "Months since joining (1 = join month)", "y": "Join cohort",
                     "color": "Active"},
             color_continuous_scale=["#EFF6F4", "#0B7169"],
-        ).update_coloraxes(colorbar_tickformat=".0%"), height=460)
+        ).update_coloraxes(colorbar_tickformat=".0%").update_traces(
+            hovertemplate="%{y}, month %{x}<br>Active: %{z:.2%}<extra></extra>"), height=460)
         with st.expander("Cohort retention values"):
             cohort = month_select(cohorts.index, "Join cohort")
             population = rows.loc[rows.plan.isin(plans) & rows.month.eq(cohort)
                                   & rows.tenure_months.eq(1)]
-            st.caption(f"Original joining population: {len(population):,} organisations.")
+            st.caption(f"Original joining population: {counted(len(population), 'organisation')}.")
             st.table(pd.DataFrame({
                 "Months since joining (1 = join month)": cohorts.columns,
                 "Retention": cohorts.loc[cohort].map(
                     lambda value: f"{value:.2%}" if pd.notna(value) else "Not yet elapsed"
                 ).to_numpy(),
-            }))
+            }), hide_index=True)
 
 
 def churn() -> None:
@@ -326,8 +352,8 @@ def churn() -> None:
     start = month_end(month, 1).replace(day=1)
     end = month_end(month, HORIZON)
     availability = "available" if is_historical else "unavailable"
-    st.caption(f"Snapshot: {month_end(month):%d %B %Y}. Three-month outcome window: "
-               f"{start:%d %B %Y} to {end:%d %B %Y}. "
+    st.caption(f"Snapshot: {date_label(month_end(month))}. Three-month outcome window: "
+               f"{date_label(start)} to {date_label(end)}. "
                f"Complete observed outcomes are {availability}.")
     if is_historical:
         ranked["observed_churn"] = observed_outcomes(ledger, ranked)
@@ -335,13 +361,13 @@ def churn() -> None:
                    "are joined after scoring. Fixed benchmark results are in Model Performance.")
     selected = ranked.loc[ranked.prioritised]
     for col, (label, value) in zip(st.columns(4), [
-        ("Eligible organisations", count(len(ranked))),
+        ("Eligible accounts", count(len(ranked))),
         ("Outreach slots", count(len(selected))),
         ("Prioritised contracted MRR", pounds(selected.contracted_mrr.sum())),
         ("Probability-weighted MRR", pounds(selected.weighted_mrr.sum())),
     ]):
         col.metric(label, value)
-    st.caption("Eligible organisations are active accounts scored at snapshot close. "
+    st.caption("Eligible accounts are active accounts scored at snapshot close. "
                "Outreach slots are the whole-account quota. Prioritised contracted MRR is the "
                "sum of those accounts’ monthly contracts. Probability-weighted MRR exposure "
                "sums each selected account’s predicted probability × contracted MRR.")
@@ -353,29 +379,42 @@ def churn() -> None:
         captured = int(selected.observed_churn.sum())
         precision = captured / len(selected) if len(selected) else np.nan
         recall = captured / events if events else np.nan
-        st.caption(f"Observed churn {events:,} · Outreach precision {percent(precision)} · "
+        st.caption(f"Observed churn {counted(events, 'account')} · "
+                   f"Outreach precision {percent(precision)} · "
                    f"Outreach recall {percent(recall)}")
         st.caption("Historical precision is the share of prioritised accounts that churned. "
                    "Historical recall is the share of eventual churners that were prioritised.")
-    left, right = st.columns([3, 2])
+    left, right = st.container(key="responsive_risk_distribution").columns([3, 2])
     with left:
         st.markdown("**Risk distribution**")
         distribution = risk_distribution(ranked)
         chart(px.bar(
             distribution, x="Predicted risk", y=["Prioritised", "Other eligible"],
-            pattern_shape="variable", labels={"value": "Organisations", "variable": "Group"},
+            pattern_shape="variable", labels={"Predicted risk": "Predicted churn probability",
+                                              "value": "Accounts", "variable": "Group"},
             color_discrete_sequence=[TEAL, "#697D82"], barmode="stack",
         ))
         st.caption("Bands include their lower bound. The last band includes 100%.")
         exact_values("Risk distribution counts", distribution)
     with right:
         st.markdown("**Monthly allocation**")
-        st.markdown(
-            "The reference model ranks active accounts across all plans. Slots are rounded "
-            "down and ties use the organisation ID. Searching the directory leaves the full "
-            "monthly allocation intact."
-        )
-        st.progress(len(selected) / len(ranked), text=f"{len(selected):,} accounts prioritised")
+        st.progress(len(selected) / len(ranked) if len(ranked) else 0.0,
+                    text=f"{len(selected):,} of {counted(len(ranked), 'eligible account')} prioritised")
+        st.caption(f"The quota is {capacity}% of eligible accounts, rounded down to whole "
+                   f"accounts ({counted(len(selected), 'outreach slot')}). The highest "
+                   "scores fill those slots. Exact ties are ranked by organisation ID, "
+                   "in ascending order. Directory search leaves this allocation intact.")
+        if selected.empty:
+            st.caption("The current quota yields no prioritised accounts.")
+        else:
+            lowest = selected.probability.min()
+            st.markdown(f"**Lowest prioritised score** {lowest:.2%}")
+            st.caption("This score reflects the ranking and quota for this snapshot.")
+            tied = ranked.probability.eq(lowest)
+            tied_selected = (tied & ranked.prioritised).sum()
+            if tied_selected < tied.sum():
+                st.caption(f"At that score, the quota selected {tied_selected:,} of "
+                           f"{counted(tied.sum(), 'tied account')} in organisation ID order.")
     st.subheader("Risk directory")
     list_left, list_right = st.columns(2)
     subset = list_left.radio("Directory scope", ["Prioritised", "All eligible"], horizontal=True)
@@ -387,7 +426,7 @@ def churn() -> None:
     if is_historical:
         columns.append("observed_churn")
     if shown.empty:
-        st.info("No customers match the directory selection. Choose All eligible to see "
+        st.info("No accounts match the directory selection. Choose All eligible to see "
                 "accounts outside the outreach quota.")
         return
     table(shown[columns])
@@ -415,17 +454,16 @@ def churn() -> None:
                    "reconstruct the raw score. A sigmoid fitted on later development data "
                    "produces the displayed probability.")
         st.table(contribution.rename("Raw log-odds contribution").rename(index=feature_name)
-                 .rename_axis("Feature").reset_index().round(8))
+                 .rename_axis("Feature").reset_index().round(8), hide_index=True)
     profile_history(history.assign(engagement=history.active_users / history.seats))
 
 
 def risk_distribution(ranked: pd.DataFrame) -> pd.DataFrame:
     """Use the same explicit risk bands for the plot and its numerical alternative."""
-    labels = [f"{start}–{start + 10}%" for start in range(0, 100, 10)]
     bands = pd.cut(ranked.probability, [*(step / 10 for step in range(10)), np.inf],
-                   labels=labels, right=False)
+                   labels=PROBABILITY_BANDS, right=False)
     return pd.crosstab(bands, ranked.prioritised).reindex(
-        index=labels, columns=[True, False], fill_value=0
+        index=PROBABILITY_BANDS, columns=[True, False], fill_value=0
     ).rename(columns={True: "Prioritised", False: "Other eligible"}).rename_axis(
         index="Predicted risk", columns=None
     ).reset_index()
@@ -438,9 +476,9 @@ def risk_facts(feature: pd.Series, history: pd.DataFrame, terms: pd.Series) -> N
         ("Satisfaction", "satisfaction_score", feature.satisfaction_score, "{:.1f} / 100"),
         ("Engagement", "engagement", feature.engagement, "{:.1%} of licensed seats used"),
         ("Product adoption", "features_adopted", feature.features_adopted, "{:.0f} / 12 features"),
-        ("Engagement change", "engagement_change", change, "{:+.1f} pp since last month"),
-        ("Open support issues", "open_tickets", feature.open_tickets, "{:.0f} tickets"),
-        ("Tenure", "tenure_months", feature.tenure_months, "{:.0f} months"),
+        ("Engagement change", "engagement_change", change, ""),
+        ("Open support tickets", "open_tickets", feature.open_tickets, "ticket"),
+        ("Tenure", "tenure_months", feature.tenure_months, "month"),
     ]
     st.caption("These account measurements were available at the snapshot. Directions show "
                "learned associations relative to the model’s training background. "
@@ -457,7 +495,12 @@ def risk_facts(feature: pd.Series, history: pd.DataFrame, terms: pd.Series) -> N
                 missing_term
             ) else ""
         else:
-            fact = fmt.format(value * 100 if field == "engagement_change" else value)
+            if field in {"open_tickets", "tenure_months"}:
+                fact = counted(value, fmt)
+            elif field == "engagement_change":
+                fact = f"{percentage_points(value)} since last month"
+            else:
+                fact = fmt.format(value)
             direction = "Risk-raising" if term > 0 else "Risk-lowering"
             detail = f" · {direction} association" if term else ""
         st.markdown(f"**{label}** · {fact}{detail}")
@@ -494,19 +537,21 @@ def survival() -> None:
         st.markdown("**Observed and predicted survival**")
         chart(line(
             evaluated, "horizon", ["Observed survival", "Predicted survival"], markers=True,
+            line_dash="variable", symbol="variable",
         ).update_xaxes(title="Months from landmark", dtick=1).update_yaxes(
             title="Survival probability"), percent_axis="y", height=330)
+        landmarks = counted(horizons.rows.iloc[0], "held-out development landmark")
         st.caption("The research model increasingly underestimated survival beyond three months. "
-                   "Every horizon uses the same 6,915 held-out development landmarks with six "
+                   f"Every horizon uses the same {landmarks} with six "
                    "months of administrative follow-up. The chart narrows the probability "
                    "axis to show this aggregate gap.")
         table(evaluated.rename(columns={
             "horizon": "Months", "rows": "Landmarks", "roc_auc": "ROC-AUC",
             "average_precision": "Average precision", "brier": "Brier", "prevalence": "Churn rate",
-        }).round(4), height=252)
+        }), height=252)
     with snapshot:
         anchor = month_end(load_business().silver.month.max())
-        st.caption(f"Forecast anchor: {anchor:%d %B %Y}. These account-level estimates are "
+        st.caption(f"Forecast anchor: {date_label(anchor)}. These account-level estimates are "
                    "conditional on an active subscription at that month end. Held-out "
                    "evaluation summarises a separate historical population.")
         plans = st.multiselect("Forecast plans", sorted(latest.plan.unique()),
@@ -520,7 +565,8 @@ def survival() -> None:
             st.markdown("**Mean forecast by plan**")
             counts = view.plan.value_counts().to_dict()
             means = means.rename(columns=lambda name: f"{name.title()} ({counts[name]:,})")
-            chart(line(means.reset_index(), "Horizon", means.columns, markers=True)
+            chart(line(means.reset_index(), "Horizon", means.columns, markers=True,
+                       line_dash="variable", symbol="variable")
                   .update_xaxes(title="Months from landmark", dtick=1)
                   .update_yaxes(range=[0, 1.02], title="Mean survival"), percent_axis="y")
             customer = st.selectbox("Forecast customer", sorted(view.organisation_id))
@@ -530,16 +576,19 @@ def survival() -> None:
             series["Through month end"] = [month_end(anchor, step) for step in horizon_columns]
             chart(line(series, "Through month end", "Survival probability", markers=True)
                   .update_xaxes(title="Through month end", tickmode="array",
-                                tickvals=series["Through month end"], tickformat="%b %Y")
+                                tickvals=series["Through month end"], tickformat="%b %Y",
+                                hoverformat="%-d %B %Y")
                   .update_yaxes(range=[0, 1.02]), percent_axis="y")
-            st.metric("Six-month predicted retention", f"{curve.iloc[-1]:.4%}")
+            st.metric("Six-month predicted retention", percent(curve.iloc[-1], 4))
             st.caption(f"The model estimates a {curve.iloc[-1]:.1%} chance that {customer} "
-                       f"remains subscribed through {month_end(anchor, MAX_HORIZON):%d %B %Y}. "
+                       f"remains subscribed through {date_label(month_end(anchor, MAX_HORIZON))}. "
                        "This is an estimated chance over a fixed period. The individual "
                        "outcome remains uncertain.")
             exact_values("One-to-six-month forecast values", series.assign(**{
-                "Through month end": series["Through month end"].dt.strftime("%d %B %Y"),
-                "Survival probability": series["Survival probability"].map("{:.4%}".format),
+                "Through month end": series["Through month end"].map(date_label),
+                "Survival probability": series["Survival probability"].map(
+                    lambda value: percent(value, 4)
+                ),
             }))
             st.caption("Plan curves average the active organisations in each selected plan. "
                        "The groups differ in customer composition. Hazards use the same "
@@ -557,7 +606,7 @@ def benchmark_panel(result: dict) -> None:
     cols[1].metric("Development selection", selected)
     cols[2].metric("Independent AP leader", leader)
     logistic_ap = summary.set_index("Model").loc["Logistic regression", "Average precision"]
-    st.caption(f"Logistic Regression mean independent AP in this cohort: {logistic_ap:.4f}.")
+    st.caption(f"Logistic regression mean independent AP in this cohort: {logistic_ap:.4f}.")
     overview, calibration, stability = st.tabs(["Comparison", "Calibration", "Population stability"])
     with overview:
         fig = px.bar(
@@ -567,19 +616,20 @@ def benchmark_panel(result: dict) -> None:
         ).update_traces(marker_color=np.where(
             summary.Model.eq("Logistic regression"), TEAL, "#829599"
         )).update_yaxes(autorange="reversed")
-        chart(fig, height=max(295, 35 * len(summary)))
+        chart(fig.update_xaxes(tickformat=".2f", hoverformat=".4f"),
+              height=max(295, 35 * len(summary)))
         st.caption("Horizontal intervals are 95% organisation-bootstrap intervals, conditional "
                    "on the fixed populations and fits. Values are unweighted means across seeds.")
         st.markdown("**Discrimination and outreach**")
         table(summary[[
             "Model", "Development AP", "Average precision", "ROC-AUC", "Precision @ 20%",
             "Recall @ 20%", "Lift @ 20%", "Paired CI low", "Paired CI high",
-        ]].round(4), height=max(150, 36 * len(summary) + 36))
+        ]], height=max(150, 36 * len(summary) + 36))
         st.caption("Paired bounds are the AP difference versus logistic regression. Outreach "
                    "uses raw scores and a fixed, rounded-down monthly quota per population.")
         with st.expander("How to read ranking, outreach and uncertainty"):
             st.markdown(
-                "- **Average Precision (AP)** summarises precision across recall levels. "
+                "- **Average precision (AP)** summarises precision across recall levels. "
                 "Higher is better. The event prevalence is the no-skill baseline.\n"
                 "- **ROC-AUC** measures how often a churner scores above a non-churner, "
                 "with half credit for ties.\n"
@@ -588,11 +638,11 @@ def benchmark_panel(result: dict) -> None:
                 "**Outreach lift** divides precision by the underlying churn rate.\n"
                 "- **Bootstrap intervals** resample organisations with the fitted models "
                 "held fixed. Marginal intervals describe each model’s AP. Paired intervals "
-                "use the same resamples to estimate the AP difference versus Logistic "
-                "Regression."
+                "use the same resamples to estimate the AP difference versus logistic "
+                "regression."
             )
         st.markdown("**Computational efficiency**")
-        table(summary[["Model", "Fit (ms)", "Inference (ms)"]].round(2),
+        table(summary[["Model", "Fit (ms)", "Inference (ms)"]],
               height=max(150, 36 * len(summary) + 36))
         st.caption(f"CPU execution timings cover fitting and scoring, including preprocessing. "
                    f"Inference is averaged across populations. Peak resident memory (RSS) "
@@ -601,19 +651,40 @@ def benchmark_panel(result: dict) -> None:
         label = st.selectbox("Reliability model", summary.Model, key=f"reliability_{result['mode']}")
         key = next(key for key in result["candidates"] if MODEL_NAMES.get(key, key) == label)
         pooled = reliability(result, key)
-        fig = line(pooled, "mean_probability", "event_rate", color="Stage", markers=True)
-        extent = max(pooled[["mean_probability", "event_rate"]].max().max(), .1)
+        pooled = pooled.assign(Band=pooled.bin.map(dict(enumerate(PROBABILITY_BANDS))))
+        peak = pooled[["mean_probability", "event_rate"]].max().max()
+        extent = min(1.0, max(.10, np.ceil((peak + .01) * 20) / 20)) if pd.notna(peak) else .10
+        fig = px.line(
+            pooled, "mean_probability", "event_rate", color="Stage", line_dash="Stage",
+            symbol="Stage", markers=True, category_orders={"Stage": ["Raw", "Calibrated"]},
+            line_dash_map={"Raw": "solid", "Calibrated": "dash"},
+            color_discrete_map={"Raw": SLATE, "Calibrated": TEAL}, custom_data=["Band", "rows"],
+        )
+        fig.update_traces(hovertemplate="Band: %{customdata[0]}<br>Mean probability: %{x:.2%}"
+                          "<br>Observed churn: %{y:.2%}<br>Observations: %{customdata[1]:,}")
         fig.add_scatter(x=[0, extent], y=[0, extent], mode="lines", name="Perfect calibration",
-                        line={"dash": "dash", "color": "#526468"})
-        chart(fig.update_xaxes(title="Mean probability").update_yaxes(title="Observed churn"),
-              percent_axis="xy", height=335)
-        st.caption("Pools reliability bins by observation count across seeds. Bins with fewer "
-                   "than 50 observations are omitted.")
-        st.caption("Calibration compares predicted probabilities with observed event rates. "
-                   "Closer to the diagonal means better agreement. Brier score is the mean "
-                   "squared probability error. Lower is better.")
-        table(summary[["Model", "Raw Brier", "Calibrated Brier", "Calibrated log loss"]]
-              .round(4), height=max(150, 36 * len(summary) + 36))
+                        line={"dash": "dot", "color": "#526468"}, hoverinfo="skip")
+        fig.update_xaxes(title="Mean predicted probability", range=[0, extent], constrain="domain")
+        fig.update_yaxes(title="Observed churn rate", range=[0, extent], constrain="domain",
+                         scaleanchor="x", scaleratio=1)
+        chart(fig, percent_axis="xy", height=365)
+        st.caption("Each point pools a probability band across populations. "
+                   "Bands with fewer than 50 observations are omitted. "
+                   "Points closer to the diagonal show better agreement.")
+        if pooled.empty:
+            st.info("No probability band has at least 50 observations for this model.")
+        else:
+            values = pooled.assign(**{
+                "Mean predicted probability": pooled.mean_probability.map("{:.2%}".format),
+                "Observed churn rate": pooled.event_rate.map("{:.2%}".format),
+                "Observations": pooled.rows,
+            })
+            exact_values("Calibration bin values", values[[
+                "Stage", "Band", "Observations", "Mean predicted probability", "Observed churn rate"
+            ]])
+        st.caption("Brier score measures mean squared probability error. Lower is better.")
+        table(summary[["Model", "Raw Brier", "Calibrated Brier", "Calibrated log loss"]],
+              height=max(150, 36 * len(summary) + 36))
     with stability:
         chosen = st.multiselect(
             "Models to compare", summary.Model, default=summary.Model.iloc[:3].tolist(),
@@ -622,9 +693,11 @@ def benchmark_panel(result: dict) -> None:
         if not chosen:
             st.info("Select a model to view its results across populations.")
         else:
-            chart(line(per_seed.loc[per_seed.Model.isin(chosen)], "Population",
-                       "Average precision", color="Model", markers=True), height=335)
-            table(per_seed.loc[per_seed.Model.isin(chosen)].round(4))
+            rows = per_seed.loc[per_seed.Model.isin(chosen)]
+            chart(line(rows, "Population", "Average precision", color="Model", markers=True,
+                       line_dash="Model", symbol="Model")
+                  .update_yaxes(tickformat=".2f", hoverformat=".4f"), height=335)
+            table(rows)
 
 
 def research() -> None:
@@ -634,13 +707,13 @@ def research() -> None:
                       horizontal=True)
     name = "full_benchmark" if cohort == "Full cohort" else "foundation_benchmark"
     if cohort == "Matched foundation cohort":
-        st.info("Logistic Regression, TabPFN v2 and TabICL v2 share the same smaller "
+        st.info("Logistic regression, TabPFN v2 and TabICL v2 share the same smaller "
                 "label-blind samples (512 test rows per population, 768 training rows) "
-                "and Logistic Regression is the comparator. CatBoost was evaluated in "
+                "and logistic regression is the comparator. CatBoost was evaluated in "
                 "the full-cohort benchmark only.")
     else:
         st.info("CatBoost was selected prospectively under the frozen development protocol. "
-                "Logistic Regression achieved the highest mean independent Average Precision, "
+                "Logistic regression achieved the highest mean independent average precision, "
                 "led four of the five independent populations and serves as the dashboard "
                 "reference and comparator.")
     benchmark_panel(saved_result(name))
@@ -650,7 +723,7 @@ def research() -> None:
     st.markdown(
         f"Conformal prediction reached **{conformal['coverage']:.2%} marginal coverage** and "
         f"**{conformal['by_class']['1']['coverage']:.0%} churn-class coverage**. "
-        "Neither tested foundation model exceeded Logistic Regression on the matched samples. "
+        "Neither tested foundation model exceeded logistic regression on the matched samples. "
         "TabM results apply to the two tested 20-epoch configurations. "
         "TabPFN 3.5 was excluded under its weight licence. "
         "Real-world calibration, performance and retention intervention effects remain "
@@ -695,13 +768,14 @@ def quality() -> None:
     ]):
         col.metric(label, count(value))
     st.markdown(
-        f"**{report['input_rows']:,} raw records = {report['output_rows']:,} validated records "
-        f"+ {report['duplicates_removed']:,} removed duplicates + "
-        f"{report['quarantined_rows']:,} quarantined records.**"
+        f"**{counted(report['input_rows'], 'raw record')} = "
+        f"{counted(report['output_rows'], 'validated record')} + "
+        f"{counted(report['duplicates_removed'], 'removed duplicate')} + "
+        f"{counted(report['quarantined_rows'], 'quarantined record')}.**"
     )
-    st.caption(f"{report['invalid_tickets']:,} invalid support values were set to missing. "
-               "The otherwise valid records remain in the ledger.")
-    left, right = st.columns([2, 3])
+    st.caption(f"Cleaning set {counted(report['invalid_tickets'], 'invalid support value')} "
+               "to missing and kept the affected records in the ledger.")
+    left, right = st.container(key="responsive_quality").columns([2, 3])
     with left:
         st.markdown("**Validation checks**")
         table(pd.DataFrame([
@@ -712,17 +786,17 @@ def quality() -> None:
         ], columns=["Check", "Records"]), height=182)
     with right:
         st.markdown("**Missing measurements**")
-        st.caption(f"Raw counts use {report['input_rows']:,} source rows. Validated counts use "
-                   f"{report['output_rows']:,} rows.")
+        st.caption(f"Raw counts use {counted(report['input_rows'], 'source row')}. "
+                   f"Validated counts use {counted(report['output_rows'], 'row')}.")
         completeness = data.completeness
         affected = completeness.loc[completeness[["Raw missing", "Clean missing"]].sum(axis=1).gt(0)]
         long = affected.melt("Field", value_vars=["Raw missing", "Clean missing"],
                              var_name="Layer", value_name="Measurements")
-        chart(px.bar(long, x="Field", y="Measurements", color="Layer", barmode="group",
-                     color_discrete_sequence=PALETTE), height=238)
+        chart(px.bar(long, x="Field", y="Measurements", color="Layer", pattern_shape="Layer",
+                     barmode="group", color_discrete_sequence=PALETTE), height=238)
     with st.expander("Field completeness"):
         st.caption(f"Validated completeness divides observed values for each field by all "
-                   f"{report['output_rows']:,} validated rows.")
+                   f"{counted(report['output_rows'], 'validated row')}.")
         table(data.completeness.assign(
             **{"Clean completeness": data.completeness["Clean completeness"].map(percent)}
         ))

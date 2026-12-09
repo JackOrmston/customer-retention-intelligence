@@ -1,5 +1,7 @@
 # Forma dashboard guide
 
+This guide covers Forma v1.2.0.
+
 - **Executive Overview** starts at the latest month. Select an earlier month to
   update snapshot cards, the revenue bridge and the historical end date.
   Toggle MRR or the annualised run rate in the revenue chart.
@@ -35,19 +37,29 @@ evaluation refer to frozen research cohorts.
 ## Reading values and dates
 
 - In Executive Overview, **Reporting month** selects the month-end cards,
-  bridge and plan mix. Trends start with the first observation and run through
-  that month. The selected month is compared with its predecessor on the cards.
-  The trend caption shows the actual plotted period.
+  bridge and plan mix. The cards compare that month with its predecessor.
+  **Historical trend range** defaults to all available history. Choose 3, 6 or
+  12 months to limit the recurring revenue, customer movement and monthly
+  churn charts and their value tables. The reporting month is included. The
+  trend caption shows the actual period when less history is available.
 - In Customer Intelligence, search with the full organisation ID for a
   single-account directory and CSV. Check the displayed export count before
   downloading. Profile dates show the start and end of the account's recorded
   history. Workspace filters restore their defaults when you return.
 - In outreach, read the snapshot date and three-month outcome dates together.
-  The account explanation starts with observed measurements and their model
-  associations. Expand the technical explanation to inspect signed log odds.
+  **Risk distribution counts** gives both groups' counts in each probability
+  band. The lowest prioritised score reflects that snapshot and quota. Exact
+  score ties are settled in ascending organisation ID order. The account
+  explanation starts with observed measurements and their model associations.
+  Expand the technical explanation to inspect signed log odds.
 - In forecasting, read the account's six-month probability and calendar date
   together. Expand **One-to-six-month forecast values** for all six month ends.
   **Held-out evaluation** shows aggregate outcomes for a separate cohort.
+- In Research, open **Calibration** and select a reliability model for the
+  chosen benchmark. The diagonal marks agreement between mean predicted
+  probability and observed churn. **Calibration bin values** gives the two
+  rates and observation count for each displayed point. Lower Brier scores
+  indicate smaller mean squared probability errors.
 - Open the values expander beside a decision chart with Tab and Enter, then
   read the table. The cohort view includes a join-cohort picker for exact
   numbers and identifies periods that have yet to elapse.

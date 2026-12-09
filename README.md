@@ -15,6 +15,30 @@ inspect the revenue exposure, model evidence and data quality behind the ranking
 
 [Public Python CI](https://github.com/JackOrmston/customer-retention-intelligence/actions/workflows/ci.yml)
 
+## What changed in v1.2.0
+
+Executive Overview can show the last 3, 6 or 12 months, or all available
+history. The range ends at the selected reporting month and applies to the
+three trend charts and their value tables. The KPI cards, bridge and plan
+breakdown keep their reporting-month scope.
+
+The outreach distribution shows exact probability-band counts, the monthly
+quota and the lowest prioritised score for that allocation. Research
+calibration uses equal scales and shows the observation count for each
+reported bin. Tablet and phone layouts reflow as the space available beside
+the sidebar changes. The update also aligns currency, dates and rate
+formatting and corrects singular and plural counts.
+
+Keyboard, focus and 200% Chrome zoom checks covered representative controls
+and value tables. Line styles and patterns complement colour. Screen-reader
+speech and platform navigation remain unverified. The release preserves the
+synthetic data, analytical outputs and frozen research findings.
+
+[Historical lookback](docs/screenshots/historical-lookback.png) ·
+[Outreach risk distribution](docs/screenshots/risk-distribution.png) ·
+[Calibration](docs/screenshots/calibration.png) ·
+[Tablet layout](docs/screenshots/tablet-customers.png)
+
 ## What changed in v1.1.0
 
 The dashboard explains what each reporting month covers, defines MRR and ARR
@@ -34,7 +58,7 @@ explain benchmark cohorts, metrics and record reconciliation.
 
 | Workspace | What you can do |
 | --- | --- |
-| [Executive Overview](docs/screenshots/executive.png) | Track MRR, ARR run rate and retention. Reconcile opening MRR to new contracts, cancellations and closing MRR. |
+| [Executive Overview](docs/screenshots/executive.png) | Track MRR, ARR run rate and retention across the selected historical range. Reconcile opening MRR to new contracts, cancellations and closing MRR. |
 | [Customer Intelligence](docs/screenshots/customers.png) | Filter the active base by month, plan and tenure. Compare customer health and join cohorts, then open individual histories. |
 | [Churn & Retention Intelligence](docs/screenshots/churn.png) | Rank three-month churn risk, adjust the monthly outreach quota and assess contracted and probability-weighted exposure. [Customer explanation](docs/screenshots/churn-explanation.png) |
 | [Survival & Retention Forecasting](docs/screenshots/survival.png) | Explore one-to-six-month survival forecasts and compare predicted with observed survival on held-out landmarks. |

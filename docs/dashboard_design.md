@@ -90,3 +90,23 @@ data view shows one cohort at a time. The outreach chart and table share the
 same explicit bins. The executive charts pair solid circles with dotted diamonds.
 See [customer movements](screenshots/customer-movements.png) and
 [monthly churn trends](screenshots/monthly-churn-trends.png).
+
+## v1.2.0 dashboard refinements
+
+The Executive Overview applies the historical lookback after resolving the
+selected and preceding reporting snapshots. The three trends and their value
+tables use an inclusive calendar window through the reporting month. The
+acquisition caption names the overlap between that window and the synthetic
+generator's final three months.
+
+The risk distribution derives its counts and lowest prioritised score from
+the existing monthly ranking. Capacity is rounded down to whole-account
+slots, with exact-score ties settled in ascending organisation ID order. A
+split tie is disclosed beside the chart. The displayed minimum is specific
+to that snapshot and allocation, and appears only when the quota selects an
+account.
+
+Reliability bins continue to pool the frozen benchmark outputs by observation
+count. The presentation shows bins supported by at least 50 observations,
+uses the same probability extent and unit scale on both axes, and exposes
+each displayed point in a native table.
