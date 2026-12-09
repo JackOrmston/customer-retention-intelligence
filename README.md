@@ -15,6 +15,21 @@ inspect the revenue exposure, model evidence and data quality behind the ranking
 
 [Public Python CI](https://github.com/JackOrmston/customer-retention-intelligence/actions/workflows/ci.yml)
 
+## What changed in v1.1.0
+
+The dashboard explains what each reporting month covers, defines MRR and ARR
+alongside the KPIs, and shows signed movements in the revenue bridge.
+Customer movements and monthly churn use distinct colours, line patterns and
+markers. Keyboard-accessible tables provide the exact values behind key charts.
+
+Customer Intelligence explains filter and CSV scope. Churn pairs explicit
+prediction dates with plain-language risk factors, and Survival shows exact
+account probabilities at calendar month ends. Research and Data Quality
+explain benchmark cohorts, metrics and record reconciliation.
+
+[Customer movements](docs/screenshots/customer-movements.png) ·
+[Monthly churn trends](docs/screenshots/monthly-churn-trends.png)
+
 ## Explore the application
 
 | Workspace | What you can do |

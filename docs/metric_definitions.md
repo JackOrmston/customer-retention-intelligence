@@ -30,3 +30,22 @@ rate deltas are percentage points. Measured zero and unknown are distinct.
 Exposure metrics describe different summaries of the contracted book. They do
 not incorporate an intervention effect or a realised loss estimate. Historical
 outreach outcomes are shown only when the complete outcome window is observed.
+
+## Reporting and evaluation notes
+
+Opening MRR equals the prior month’s closing balance. The first month starts
+at £0. ARR run rate annualises the closing contractual balance and represents
+neither realised annual revenue nor a forecast. In December 2025 the seeded
+£1,390,420 closing MRR annualises to £16,685,040. A rate increase from 2% to 3%
+is a change of one percentage point.
+
+| Research measure | Interpretation |
+| --- | --- |
+| Average Precision | Summary of precision over recall levels, with event prevalence as the no-skill baseline |
+| ROC-AUC | Probability a random churner scores higher than a random non-churner, with half credit for ties |
+| Outreach lift | Precision at the outreach quota divided by the underlying event prevalence |
+| Calibration | Agreement between predicted probabilities and observed event rates |
+| Brier score | Mean squared probability error. Lower is better |
+| Bootstrap interval | Organisation-resampled uncertainty conditional on the populations and fits. Marginal intervals quantify each model's AP. Paired intervals quantify differences on the same resamples |
+| CPU timing and RSS | Benchmark fit/scoring elapsed time for CPU workloads, including preprocessing. Peak RSS is the resident memory high-water mark of the entire process |
+| Validated completeness | Observed values for a field divided by all validated records, including unknown field values in the denominator |

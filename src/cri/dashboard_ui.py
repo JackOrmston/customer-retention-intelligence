@@ -37,6 +37,20 @@ def pounds(value) -> str:
     return "—" if pd.isna(value) else f"£{value:,.0f}"
 
 
+def signed_pounds(value) -> str:
+    sign = "−" if value < 0 else "+" if value > 0 else ""
+    return f"{sign}{pounds(abs(value))}"
+
+
+def month_end(month, offset=0) -> pd.Timestamp:
+    return (pd.Timestamp(month).to_period("M") + offset).end_time.normalize()
+
+
+def exact_values(label: str, rows: pd.DataFrame) -> None:
+    with st.expander(label):
+        st.table(rows)
+
+
 def percent(value) -> str:
     return "—" if pd.isna(value) else f"{value:.1%}"
 
@@ -50,7 +64,7 @@ def page_heading(title: str, description: str) -> None:
     st.caption(description)
 
 
-def month_select(months, label: str = "Observation month", key=None):
+def month_select(months, label: str = "Reporting month", key=None):
     return st.selectbox(
         label, sorted(pd.Series(months).dropna().unique(), reverse=True),
         format_func=lambda value: pd.Timestamp(value).strftime("%B %Y"), key=key

@@ -68,3 +68,25 @@ revenue, and percentage-point changes use `pp`. The customer directory uses
 native sortable tables. Hover exposes Plotly values, while tables retain raw
 readings and missing values. Screenshots were captured on the local synthetic
 workspace. The existing research banner is retained in the portfolio README.
+
+## Reporting scope and chart access
+
+The executive reporting month drives the month-end cards, bridge, plan mix
+and trend endpoint. Customer month, plans and tenure filter the active
+snapshot. A directory search changes selectable profiles and exported rows.
+Cohorts use month and plans. Profile history uses all available observations
+for the chosen account through the selected reporting month. Streamlit's
+workspace-local widget lifecycle restores defaults after a workspace change.
+
+The presentation derives reporting and forecast calendar dates from the
+underlying month index. The account explanation uses the signed terms from
+the existing fitted reference model. Observed engagement change is read from
+the account history so an unknown comparison is distinguishable from the
+model's zero-filled input. The research cohorts and model outputs remain
+versioned in their existing results files.
+
+For key decision charts, named expanders contain native tables. The cohort
+data view shows one cohort at a time. The outreach chart and table share the
+same explicit bins. The executive charts pair solid circles with dotted diamonds.
+See [customer movements](screenshots/customer-movements.png) and
+[monthly churn trends](screenshots/monthly-churn-trends.png).

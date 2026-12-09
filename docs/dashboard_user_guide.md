@@ -31,3 +31,23 @@ synthetic Forma dashboard population. The model comparison and survival
 evaluation refer to frozen research cohorts.
 
 [Metric definitions](metric_definitions.md) · [Architecture, model and style](dashboard_design.md)
+
+## Reading values and dates
+
+- In Executive Overview, **Reporting month** selects the month-end cards,
+  bridge and plan mix. Trends start with the first observation and run through
+  that month. The selected month is compared with its predecessor on the cards.
+  The trend caption shows the actual plotted period.
+- In Customer Intelligence, search with the full organisation ID for a
+  single-account directory and CSV. Check the displayed export count before
+  downloading. Profile dates show the start and end of the account's recorded
+  history. Workspace filters restore their defaults when you return.
+- In outreach, read the snapshot date and three-month outcome dates together.
+  The account explanation starts with observed measurements and their model
+  associations. Expand the technical explanation to inspect signed log odds.
+- In forecasting, read the account's six-month probability and calendar date
+  together. Expand **One-to-six-month forecast values** for all six month ends.
+  **Held-out evaluation** shows aggregate outcomes for a separate cohort.
+- Open the values expander beside a decision chart with Tab and Enter, then
+  read the table. The cohort view includes a join-cohort picker for exact
+  numbers and identifies periods that have yet to elapse.
